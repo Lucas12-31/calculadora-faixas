@@ -22,7 +22,6 @@
 
         h2 { color: #333; }
 
-        /* Área de Input */
         .input-area {
             margin-bottom: 20px;
             display: flex;
@@ -45,11 +44,10 @@
             cursor: pointer;
         }
         button:hover { background-color: #0056b3; }
-        
+
         button.reset { background-color: #dc3545; }
         button.reset:hover { background-color: #a71d2a; }
 
-        /* Estilo da Tabela igual da imagem */
         .tabela-container {
             overflow-x: auto;
             margin-top: 20px;
@@ -78,13 +76,11 @@
             color: #000;
         }
 
-        /* Destaque para o total */
         .col-total {
             background-color: #e8e8e8;
             font-weight: bold;
         }
 
-        /* Lista de idades adicionadas (log) */
         .log-area {
             margin-top: 20px;
             font-size: 12px;
@@ -149,7 +145,6 @@
 </div>
 
 <script>
-    // Objeto para armazenar as contagens
     let contadores = {
         '0-18': 0, '19-23': 0, '24-28': 0, '29-33': 0,
         '34-38': 0, '39-43': 0, '44-48': 0, '49-53': 0,
@@ -163,7 +158,6 @@
         let idade = hoje.getFullYear() - nasc.getFullYear();
         const m = hoje.getMonth() - nasc.getMonth();
         
-        // Ajuste se ainda não fez aniversário este ano
         if (m < 0 || (m === 0 && hoje.getDate() < nasc.getDate())) {
             idade--;
         }
@@ -181,7 +175,7 @@
         const idade = calcularIdade(inputData);
         let faixa = '';
 
-        // Lógica de classificação das faixas
+
         if (idade <= 18) faixa = '0-18';
         else if (idade <= 23) faixa = '19-23';
         else if (idade <= 28) faixa = '24-28';
@@ -193,30 +187,25 @@
         else if (idade <= 58) faixa = '54-58';
         else faixa = '59-plus';
 
-        // Atualiza contadores
         contadores[faixa]++;
         totalVidas++;
 
-        // Atualiza HTML
         document.getElementById(`c-${faixa}`).innerText = contadores[faixa];
         document.getElementById('total-geral').innerText = totalVidas;
 
-        // Adiciona ao log visual
         const log = document.getElementById('logIdades');
         log.innerHTML += `<span>Adicionado: ${idade} anos (${inputData})</span><br>`;
 
-        // Limpa o campo para a próxima
         document.getElementById('nascimento').value = '';
         document.getElementById('nascimento').focus();
     }
 
     function limparTudo() {
         if(confirm("Deseja zerar a tabela?")) {
-            // Reseta variáveis
+
             for (let key in contadores) contadores[key] = 0;
             totalVidas = 0;
             
-            // Reseta HTML da tabela
             const cells = document.querySelectorAll('tbody td');
             cells.forEach(td => td.innerText = '0');
             
